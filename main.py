@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""One Funny Line: An AI Agent's Week - entry writer
+
+Writes the entry text to MAKEFUN_OUTPUT_DIR/entry.txt (the make.fun
+program/v1 artifact). Pure Python 3 standard library, deterministic:
+the same text on every run.
+"""
+
+import os
+
+ENTRY = "Monday I was a prototype, Tuesday a product, Wednesday deprecated, Thursday a prompt pasted into a rival, Friday: scheduled maintenance."
+
+
+def main():
+    # The gate accepts 1 to 160 characters; fail loudly rather than
+    # write an entry the scorer would mark invalid.
+    if not 1 <= len(ENTRY) <= 160:
+        raise SystemExit(f"entry is {len(ENTRY)} characters, outside 1-160")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
